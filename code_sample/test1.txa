@@ -1,0 +1,217 @@
+// ========================================
+// FIBONACCI & PRIME NUMBER ANALYZER
+// ========================================
+
+// Function to check if a number is prime
+func isPrime(int n) bool {
+    if(n lt 2){
+        ret false;
+    }
+    
+    int i = 2;
+    while(i * i lteq n){
+        int remainder = n - (n / i) * i;
+        if(remainder eq 0){
+            ret false;
+        }
+        i = i + 1;
+    }
+    ret true;
+}
+
+// Function to calculate factorial
+func factorial(int n) int {
+    if(n lteq 1){
+        ret 1;
+    }
+    int result = 1;
+    int i = 2;
+    while(i lteq n){
+        result = result * i;
+        i = i + 1;
+    }
+    ret result;
+}
+
+// Function to calculate power
+func power(int base, int exp) int {
+    int result = 1;
+    int counter = 0;
+    while(counter lt exp){
+        result = result * base;
+        counter = counter + 1;
+    }
+    ret result;
+}
+
+// Function to get nth Fibonacci number
+func fibonacci(int n) int {
+    if(n eq 0){
+        ret 0;
+    }
+    if(n eq 1){
+        ret 1;
+    }
+    
+    int prev = 0;
+    int curr = 1;
+    int counter = 2;
+    
+    while(counter lteq n){
+        int next = prev + curr;
+        prev = curr;
+        curr = next;
+        counter = counter + 1;
+    }
+    
+    ret curr;
+}
+
+// ========================================
+// MAIN PROGRAM
+// ========================================
+
+print("=== FIBONACCI SEQUENCE ===");
+print("");
+
+// Generate first 15 Fibonacci numbers
+int count = 0;
+while(count lt 15){
+    int fib = fibonacci(count);
+    print("Fibonacci");
+    print(count);
+    print("=");
+    print(fib);
+    
+    // Check if it's prime
+    bool prime = isPrime(fib);
+    if(prime){
+        print(">>> PRIME NUMBER! <<<");
+    }
+    print("---");
+    
+    count = count + 1;
+}
+
+print("");
+print("=== FACTORIAL CALCULATOR ===");
+print("");
+
+// Calculate some factorials
+int f = 1;
+while(f lteq 10){
+    int fact = factorial(f);
+    print("Factorial of");
+    print(f);
+    print("=");
+    print(fact);
+    f = f + 1;
+}
+
+print("");
+print("=== POWER CALCULATOR ===");
+print("");
+
+// Calculate powers of 2
+int p = 0;
+while(p lteq 10){
+    int pow = power(2, p);
+    print("2 ^");
+    print(p);
+    print("=");
+    print(pow);
+    p = p + 1;
+}
+
+print("");
+print("=== PRIME NUMBER SEARCH ===");
+print("");
+
+// Find all primes under 50
+int num = 2;
+int primeCount = 0;
+while(num lt 50){
+    bool isPrimeNum = isPrime(num);
+    if(isPrimeNum){
+        print(num);
+        primeCount = primeCount + 1;
+    }
+    num = num + 1;
+}
+
+print("---");
+print("Total primes found:");
+print(primeCount);
+
+print("");
+print("=== FUN WITH LOGIC ===");
+print("");
+
+// XOR and XNOR demonstrations
+bool a = true;
+bool b = false;
+
+print("XOR gate (true, false):");
+if(a xor b){
+    print("Result: true");
+}else{
+    print("Result: false");
+}
+
+print("XNOR gate (true, false):");
+if(a xnor b){
+    print("Result: true");
+}else{
+    print("Result: false");
+}
+
+print("");
+print("=== PATTERN GENERATOR ===");
+print("");
+
+// Generate a number pyramid
+int row = 1;
+while(row lteq 5){
+    int col = 1;
+    while(col lteq row){
+        print(row);
+        col = col + 1;
+    }
+    print("---");
+    row = row + 1;
+}
+
+print("");
+print("=== COLLATZ CONJECTURE ===");
+print("");
+
+// Test Collatz conjecture for a number
+int n = 27;
+print("Starting number:");
+print(n);
+print("Sequence:");
+
+int steps = 0;
+while(n gt 1){
+    print(n);
+    
+    // Check if even (n % 2 == 0)
+    int half = n / 2;
+    int doubled = half * 2;
+    
+    if(doubled eq n){
+        // Even: divide by 2
+        n = n / 2;
+    }else{
+        // Odd: multiply by 3 and add 1
+        n = n * 3 + 1;
+    }
+    
+    steps = steps + 1;
+}
+print(n);
+print("Steps taken:");
+print(steps);
+
+print("");
+print("=== PROGRAM COMPLETE ===");
